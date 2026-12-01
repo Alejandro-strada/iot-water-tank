@@ -2,6 +2,11 @@
 
 University team project for monitoring water stored in a small prototype tank using an ESP32, an HC-SR04 ultrasonic sensor, Firebase Realtime Database and a responsive web dashboard.
 
+## Project links
+
+- [Canva presentation (view only)](https://www.canva.com/d/3zCalq1QunmungQ)
+- [Project web dashboard source](https://github.com/AlfonsoCaBa/iot-water-tank-monitor/tree/main/dashboard) by Alfonso Carranza. See the [local setup guide](https://github.com/AlfonsoCaBa/iot-water-tank-monitor/blob/main/dashboard/README.md) to run it.
+
 ## Project status
 
 As of November 24, 2026, the repository contains the dashboard, ESP32 firmware and Firebase security rules. The firmware includes reported physical calibration references and authenticated cloud communication. End-to-end operation, measurement accuracy, repeatability and deployed database rules still require documented verification.
