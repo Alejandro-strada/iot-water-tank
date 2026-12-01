@@ -173,6 +173,13 @@ Next steps: validate repeated measurements against known volumes, test rejected 
 - **Alejandro Estrada** — repository owner.
 - **Alfonso Carranza** — teammate; maintains [iot-water-tank-monitor](https://github.com/AlfonsoCaBa/iot-water-tank-monitor).
 
-Earlier planning referenced Alfonso's repository at [commit d2ad9a0](https://github.com/AlfonsoCaBa/iot-water-tank-monitor/commit/d2ad9a06b27a0a1791f8e021465136d35e3d9df2). The complete team roster and responsibilities remain to be recorded.
+[Alfonso's reference implementation](reference/alfonso/README.md) is included from [commit 0d6c1f2](https://github.com/AlfonsoCaBa/iot-water-tank-monitor/commit/0d6c1f243940fa6f8c1cec94c307c37d56928ad9). It includes the earlier design records, measurement photos, and bench-test results.
+
+- [Reference dashboard and local setup](reference/alfonso/dashboard/README.md)
+- [Reference wiring and container measurements](reference/alfonso/docs/wiring.md) and [calibration procedure](reference/alfonso/docs/calibration.md)
+- [Reference firmware and calibration sketches](reference/alfonso/firmware/README.md)
+- [Reference automated tests and bench records](reference/alfonso/tests/README.md)
+
+The main implementation uses this repository's top-level `dashboard/`, `database/`, and `firmware/` directories and reads `tanque/actual`. Alfonso's reference dashboard, firmware and Firebase rules work together under `reference/alfonso/` and use `devices/<deviceUid>/latest`. Follow the setup instructions for the implementation you run.
 
 This is an educational monitoring prototype, not a certified household water management or drinking-water quality system.

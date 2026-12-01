@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#126b73">
+    <title>Water Tank Monitor</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header class="page-header">
+        <div class="brand">
+          <svg class="brand-icon" viewBox="0 0 40 48" aria-hidden="true">
+            <path d="M20 3C16 10 4 22 4 31a16 16 0 0 0 32 0C36 22 24 10 20 3Z" fill="currentColor"/>
+            <path d="M11 32a9 9 0 0 0 9 9" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <p class="eyebrow">IoT laboratory</p>
+            <h1>Smart Water tank</h1>
+          </div>
+        </div>
+        <button id="sign-out" class="button secondary" type="button" hidden>Sign out</button>
+      </header>
+
+      <main>
+        <p id="setup-message" class="notice" role="status" hidden></p>
+        <section id="login-panel" class="login-panel panel" aria-labelledby="login-title">
+          <p class="eyebrow">Your tank, at a glance</p>
+          <h2 id="login-title">Sign in to view readings</h2>
+          <p class="muted">Use your dashboard account to follow the 2 L prototype.</p>
+          <form id="login-form">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="username" required>
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required>
+            <button id="sign-in" class="button" type="submit" disabled>Loading…</button>
+            <p id="login-message" class="form-message" role="status"></p>
+          </form>
+        </section>
+
+        <section id="dashboard" aria-labelledby="overview-title" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Current measurement</p>
+              <h2 id="overview-title">Tank overview</h2>
+            </div>
+            <span id="connection-status" class="badge">Connecting to Firebase</span>
+          </div>
+          <p id="reading-status" class="notice" role="status">Waiting for a reading…</p>
+          <div class="metrics">
+            <article class="panel metric">
+              <h3>Available water</h3>
+              <p class="metric-value"><span id="liters">—</span> <span class="unit">L</span></p>
+              <p class="muted">Usable capacity: 2.000 L</p>
+            </article>
+            <article class="panel metric">
+              <h3>Volume fill</h3>
+              <p class="metric-value"><span id="fill-percent">—</span><span class="unit">%</span></p>
+              <progress id="fill-progress" max="100" value="0" aria-label="Volume fill percentage" hidden></progress>
+              <p class="muted">Based on the calibrated volume</p>
+            </article>
+          </div>
+          <section class="panel details" aria-labelledby="details-title">
+            <div class="details-header">
+              <h3 id="details-title">Measurement details</h3>
+              <span id="reading-quality" class="muted">Waiting for data</span>
+            </div>
+            <dl>
+              <div><dt>Measured at</dt><dd id="measured-at">—</dd></div>
+              <div><dt>Received by Firebase</dt><dd id="received-at">—</dd></div>
+              <div><dt>Filtered distance</dt><dd id="distance">—</dd></div>
+              <div><dt>Height level</dt><dd id="height-percent">—</dd></div>
+            </dl>
+          </section>
+        </section>
+      </main>
+      <footer>ESP32 · HC-SR04 · Firebase Realtime Database</footer>
+    </div>
+    <noscript><p>This dashboard requires JavaScript to sign in and display measurements.</p></noscript>
+  </body>
+</html>
