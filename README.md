@@ -5,11 +5,19 @@ University team project for monitoring water stored in a small prototype tank us
 ## Project links
 
 - [Canva presentation (view only)](https://www.canva.com/d/3zCalq1QunmungQ)
-- [Project web dashboard source](https://github.com/AlfonsoCaBa/iot-water-tank-monitor/tree/main/dashboard) by Alfonso Carranza. See the [local setup guide](https://github.com/AlfonsoCaBa/iot-water-tank-monitor/blob/main/dashboard/README.md) to run it.
+- [Run the main dashboard locally](#1-run-the-dashboard)
+- [Browse Alfonso Carranza's dashboard source](reference/alfonso/dashboard/) and [local setup guide](reference/alfonso/dashboard/README.md)
+
+| Implementation | What it contains | Firebase reading path |
+| --- | --- | --- |
+| Main prototype | [Vite dashboard](dashboard/), [ESP32 sketch](firmware/Tanque_agua.ino/), and [database rules](database/) | `tanque/actual` |
+| Alfonso's reference | [Dashboard, firmware, setup guides, calibration photos, and test records](reference/alfonso/) | `devices/<deviceUid>/latest` |
+
+Choose one implementation and use its dashboard, firmware, and database rules together.
 
 ## Project status
 
-As of November 24, 2026, the repository contains the dashboard, ESP32 firmware and Firebase security rules. The firmware includes reported physical calibration references and authenticated cloud communication. End-to-end operation, measurement accuracy, repeatability and deployed database rules still require documented verification.
+The main prototype uses a 2 L calibration and stores the most recent reading in Firebase. The dashboard can also run in demo mode for a local walkthrough.
 
 - **Implemented in source:** distance filtering, volume estimation, Wi-Fi connectivity, authenticated database updates, live dashboard subscriptions, demonstration mode and CSV export.
 - **Pending validation:** physical accuracy, long-running connectivity, authorization behavior and deployment.
@@ -96,6 +104,14 @@ iot-water-tank/
 │       └── firebase_device_secret.example.h
 ├── docs/
 ├── tests/
+├── reference/
+│   └── alfonso/
+│       ├── dashboard/
+│       ├── docs/
+│       ├── firebase/
+│       ├── firmware/
+│       ├── tests/
+│       └── README.md
 └── README.md
 ```
 
@@ -166,7 +182,11 @@ The following supporting documents include earlier planning material and may lag
 - [Dashboard notes](dashboard/README.md)
 - [Test plan](tests/README.md)
 
-Next steps: validate repeated measurements against known volumes, test rejected echoes and reconnect behavior, verify live authentication and database permissions, document build results and deploy the dashboard if required.
+### Verification
+
+The main dashboard passed `npm ci` and `npm run build`. In Alfonso's reference implementation, the tank-processing and cloud-protocol C++ suites passed, as did all four Node.js dashboard-reading tests. The [reference test guide](reference/alfonso/tests/README.md) provides the commands, and the [bench records](reference/alfonso/tests/results/) document the reported physical checks.
+
+End-to-end readings, physical accuracy and repeatability, deployed Firebase permissions, and long-running connectivity still need verification on the physical prototype.
 
 ## Team and reference repository
 
@@ -179,7 +199,5 @@ Next steps: validate repeated measurements against known volumes, test rejected 
 - [Reference wiring and container measurements](reference/alfonso/docs/wiring.md) and [calibration procedure](reference/alfonso/docs/calibration.md)
 - [Reference firmware and calibration sketches](reference/alfonso/firmware/README.md)
 - [Reference automated tests and bench records](reference/alfonso/tests/README.md)
-
-The main implementation uses this repository's top-level `dashboard/`, `database/`, and `firmware/` directories and reads `tanque/actual`. Alfonso's reference dashboard, firmware and Firebase rules work together under `reference/alfonso/` and use `devices/<deviceUid>/latest`. Follow the setup instructions for the implementation you run.
 
 This is an educational monitoring prototype, not a certified household water management or drinking-water quality system.
