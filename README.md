@@ -151,6 +151,7 @@ Keep Wi-Fi passwords, refresh tokens, device identity files and local environmen
 
 The following supporting documents include earlier planning material and may lag behind the current implementation; this README describes the current source code.
 
+- [Activity 4 presentation](docs/Actividad_4_Tanque_de_Agua_IoT.pdf) (interface design proposal)
 - [Architecture](docs/architecture.md)
 - [Hardware and wiring](docs/hardware.md)
 - [Container and calibration](docs/calibration.md)
